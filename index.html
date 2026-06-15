@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Análise de Venda · Preço · Margem — CPAPS 2025 vs 2026</title>
+<script>
+(function() {
+  const SENHA = "cp@ps2026!";
+  const CHAVE = "cpaps_auth_ok";
+
+  function mostrarConteudo() {
+    document.getElementById("tela-senha").style.display = "none";
+    document.getElementById("conteudo-principal").style.display = "block";
+  }
+
+  function verificar() {
+    const tentativa = document.getElementById("campo-senha").value;
+    if (tentativa === SENHA) {
+      sessionStorage.setItem(CHAVE, "1");
+      mostrarConteudo();
+    } else {
+      const erro = document.getElementById("msg-erro");
+      erro.style.display = "block";
+      document.getElementById("campo-senha").value = "";
+      document.getElementById("campo-senha").focus();
+      setTimeout(() => { erro.style.display = "none"; }, 2500);
+    }
+  }
+
+  window.addEventListener("DOMContentLoaded", function() {
+    if (sessionStorage.getItem(CHAVE) === "1") {
+      mostrarConteudo();
+      return;
+    }
+    document.getElementById("tela-senha").style.display = "flex";
+    document.getElementById("conteudo-principal").style.display = "none";
+    document.getElementById("campo-senha").addEventListener("keydown", function(e) {
+      if (e.key === "Enter") verificar();
+    });
+    document.getElementById("btn-entrar").addEventListener("click", verificar);
+  });
+})();
+</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap');
+
+:root {
+  --azul:    #0072BA;
+  --ciano:   #1EA0C8;
+  --profundo:#253373;
+  --grad1:   #253474;
+  --grad2:   #0073BA;
+  --grad3:   #20A0C8;
+  --preto:   #1D1D1B;
+  --bg:      #F4F7FB;
+  --white:   #FFFFFF;
+  --border:  #E2EAF4;
+  --text:    #1D1D1B;
+  --muted:   #6B7A99;
+  --green:   #0E9E6E;
+  --red:     #D63B54;
+  --yellow:  #C87A00;
+  --green-bg:#EBF8F3;
+  --red-bg:  #FCEDEF;
+  --yellow-bg:#FEF5E7;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ─── TOPBAR ─── */
+.topbar {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 0 40px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky; top: 0; z-index: 100;
+}
+.topbar-logo {
+  display: flex; align-items: center; gap: 10px;
+  font-weight: 800; font-size: 1rem; color: var(--profundo);
+  letter-spacing: .5px;
+}
+.topbar-logo .dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--ciano);
+}
+.topbar-nav { display: flex; gap: 4px; }
+.topbar-nav a {
+  font-size: 0.78rem; font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 6px 12px; border-radius: 6px;
+  transition: background .15s, color .15s;
+}
+.topbar-nav a:hover { background: var(--bg); color: var(--azul); }
+.topbar-badge {
+  background: linear-gradient(135deg, var(--grad1), var(--grad3));
+  color: white;
+  font-size: 0.7rem; font-weight: 700;
+  padding: 4px 12px; border-radius: 20px;
+  letter-spacing: .5px;
+}
+
+/* ─── HERO HEADER ─── */
+.hero {
+  background: linear-gradient(135deg, var(--grad1) 0%, var(--grad2) 55%, var(--grad3) 100%);
+  padding: 48px 40px 52px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,.3) 30%, rgba(255,255,255,.6) 50%, rgba(255,255,255,.3) 70%, transparent 100%);
+}
+/* subtle geometric accent */
+.hero-circle {
+  position: absolute; right: -60px; top: -60px;
+  width: 360px; height: 360px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.08);
+  pointer-events: none;
+}
+.hero-circle2 {
+  position: absolute; right: 40px; top: 40px;
+  width: 200px; height: 200px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.06);
+  pointer-events: none;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 20px;
+  padding: 4px 14px;
+  font-size: 0.68rem; font-weight: 700;
+  letter-spacing: 1.2px; text-transform: uppercase;
+  color: rgba(255,255,255,.85);
+  margin-bottom: 18px;
+}
+.hero-eyebrow span {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: #7FDFF5;
+}
+.hero h1 {
+  font-size: 2.2rem; font-weight: 800;
+  color: white; line-height: 1.15;
+  letter-spacing: -.5px;
+  margin-bottom: 8px;
+}
+.hero-sub {
+  font-size: 0.95rem; font-weight: 400;
+  color: rgba(255,255,255,.65);
+  margin-bottom: 28px;
+}
+.hero-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.hero-chip {
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 8px;
+  padding: 5px 12px;
+  font-size: 0.72rem; font-weight: 600;
+  color: rgba(255,255,255,.75);
+}
+
+/* ─── LAYOUT ─── */
+.wrap { max-width: 1300px; margin: 0 auto; padding: 32px 24px; }
+
+/* ─── KPI ROW ─── */
+.kpi-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin-bottom: 24px; }
+.kpi {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 22px;
+  position: relative;
+  overflow: hidden;
+}
+.kpi::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--azul), var(--ciano));
+}
+.kpi-icon { font-size: 1.5rem; margin-bottom: 10px; opacity: .7; }
+.kpi-label { font-size: 0.68rem; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.kpi-v25 { font-size: 1.45rem; font-weight: 800; color: var(--profundo); line-height: 1.1; }
+.kpi-v26 { font-size: 1rem; font-weight: 600; color: var(--azul); margin-top: 2px; }
+.kpi-yr  { font-size: 0.62rem; font-weight: 500; color: var(--muted); margin-left: 4px; }
+.kpi-delta {
+  display: inline-flex; align-items: center; gap: 3px;
+  font-size: 0.73rem; font-weight: 700;
+  padding: 3px 9px; border-radius: 20px; margin-top: 10px;
+}
+.delta-neg { background: var(--red-bg); color: var(--red); }
+.delta-pos { background: var(--green-bg); color: var(--green); }
+.delta-warn{ background: var(--yellow-bg); color: var(--yellow); }
+
+/* ─── SECTION CARD ─── */
+.section {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px 28px;
+  margin-bottom: 20px;
+}
+.sec-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 20px;
+}
+.sec-line { flex: 1; height: 1px; background: var(--border); }
+.sec-title {
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--azul);
+  white-space: nowrap;
+}
+.sec-icon { font-size: 1rem; }
+
+/* ─── ALERT ─── */
+.alert-box {
+  background: #EEF4FF;
+  border: 1px solid #C5D8F5;
+  border-left: 4px solid var(--azul);
+  border-radius: 10px;
+  padding: 16px 20px;
+  font-size: 0.83rem; line-height: 1.7;
+  color: #2C3E6B;
+  margin-bottom: 20px;
+}
+.alert-box strong { color: var(--profundo); }
+
+/* ─── CHARTS ROW ─── */
+.charts-row { display: grid; grid-template-columns: 3fr 2fr; gap: 20px; }
+.chart-wrap { position: relative; }
+.chart-label { font-size: 0.7rem; font-weight: 600; color: var(--muted); letter-spacing: .5px; text-transform: uppercase; margin-bottom: 10px; }
+
+/* ─── LEGEND ─── */
+.legend { display: flex; gap: 16px; font-size: 0.75rem; color: var(--muted); margin-bottom: 14px; flex-wrap: wrap; }
+.leg-item { display: flex; align-items: center; gap: 5px; font-weight: 500; }
+.leg-dot { width: 10px; height: 10px; border-radius: 2px; }
+
+/* ─── COMPETITOR SECTION ─── */
+.comp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.comp-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  font-size: 0.82rem; line-height: 1.65;
+  color: #3A4460;
+}
+.comp-card.highlight {
+  background: linear-gradient(135deg, #EEF6FF, #F0FAFF);
+  border-color: #BDD9F5;
+}
+.comp-card.warn { background: var(--yellow-bg); border-color: #F5D99B; }
+.comp-card.ok   { background: var(--green-bg);  border-color: #9FDFCA; }
+.comp-card.alert{ background: var(--red-bg);    border-color: #F5BBC5; }
+.comp-title { font-weight: 700; font-size: 0.84rem; color: var(--profundo); margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+.mkt-chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+.mkt-chip {
+  font-size: 0.67rem; font-weight: 700; padding: 2px 8px; border-radius: 12px;
+  letter-spacing: .3px;
+}
+.chip-ml  { background:#FFDD80; color:#805500; }
+.chip-sh  { background:#FFE0D0; color:#7A2200; }
+.chip-mg  { background:#D0E8FF; color:#004488; }
+.chip-am  { background:#D5F5D5; color:#1A5C1A; }
+
+/* ─── PILLS ─── */
+.pill { display:inline-flex; align-items:center; gap:2px; font-size:.71rem; font-weight:700; padding:2px 8px; border-radius:6px; white-space:nowrap; }
+.p-up   { background:var(--green-bg); color:var(--green); }
+.p-dn   { background:var(--red-bg);   color:var(--red); }
+.p-flat { background:#EEF0F5; color:var(--muted); }
+.p-new  { background:#E4F3FB; color:#0072BA; }
+.p-crit { background:var(--red-bg);   color:var(--red);   border:1px solid #F5BBC5; font-size:.73rem; }
+.p-warn { background:var(--yellow-bg);color:var(--yellow); }
+
+/* ─── CATEGORY TAGS ─── */
+.cat-tag { display:inline-block; font-size:.62rem; font-weight:700; padding:2px 6px; border-radius:4px; margin-right:5px; letter-spacing:.3px; }
+.ct-cpap { background:#E4EEF9; color:#1A4A7A; }
+.ct-vpap { background:#E4EEF9; color:#1A4A7A; }
+.ct-mask { background:#E6F2F9; color:#0E5C7A; }
+.ct-acc  { background:#EEF0F9; color:#3A3A7A; }
+
+/* ─── MAIN TABLE ─── */
+.main-table { width:100%; border-collapse:collapse; font-size:0.79rem; }
+.main-table thead tr { background:var(--bg); }
+.main-table th {
+  font-size:0.63rem; font-weight:700; letter-spacing:.8px;
+  text-transform:uppercase; color:var(--muted);
+  padding:10px 10px; text-align:left;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  white-space: nowrap;
+}
+.main-table th:first-child { padding-left:0; }
+.main-table td {
+  padding:9px 10px;
+  border-bottom:1px solid #F0F4FA;
+  vertical-align:middle;
+  color:var(--text);
+}
+.main-table td:first-child { padding-left:0; }
+.main-table tr:hover td { background:#F8FAFD; }
+.main-table tr.group-header td {
+  background:#F4F7FB;
+  font-size:.65rem; font-weight:700; letter-spacing:.8px;
+  text-transform:uppercase; color:var(--muted);
+  padding:6px 10px;
+  border-top:2px solid var(--border);
+}
+.main-table tr.new-prod td { background:#F0FAFF; }
+.main-table tr.crit-row td { background:#FFF5F7; }
+.num { font-family:'JetBrains Mono',monospace,'Courier New'; font-size:.78rem; }
+.prod-name { font-weight:500; color:var(--profundo); }
+
+/* ─── REC TABLE ─── */
+.rec-table { width:100%; border-collapse:collapse; font-size:.8rem; }
+.rec-table thead tr { background:var(--bg); }
+.rec-table th { font-size:.62rem; font-weight:700; letter-spacing:.8px; text-transform:uppercase; color:var(--muted); padding:9px 12px; text-align:left; border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+.rec-table td { padding:12px; border-bottom:1px solid #F0F4FA; vertical-align:top; }
+.rec-table tr:hover td { background:#F8FAFD; }
+.priority { display:inline-flex; align-items:center; gap:4px; font-size:.68rem; font-weight:700; padding:3px 10px; border-radius:20px; }
+.pri-h { background:var(--red-bg);    color:var(--red);    border:1px solid #F5BBC5; }
+.pri-m { background:var(--yellow-bg); color:var(--yellow); border:1px solid #F5D99B; }
+
+/* ─── FOOTER ─── */
+.footer {
+  background:var(--white); border-top:1px solid var(--border);
+  padding:16px 40px; display:flex; align-items:center; justify-content:space-between;
+  font-size:.72rem; color:var(--muted);
+}
+.footer-brand { font-weight:700; color:var(--azul); }
+
+/* ─── TELA DE SENHA ─── */
+#tela-senha {
+  display: none;
+  position: fixed; inset: 0; z-index: 9999;
+  background: linear-gradient(135deg, #253474 0%, #0073BA 55%, #20A0C8 100%);
+  align-items: center; justify-content: center;
+  font-family: 'Inter', sans-serif;
+}
+.senha-card {
+  background: white;
+  border-radius: 16px;
+  padding: 44px 48px;
+  width: 100%; max-width: 400px;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.25);
+  text-align: center;
+}
+.senha-logo {
+  font-size: 1rem; font-weight: 800; letter-spacing: 1px;
+  color: #253373; margin-bottom: 6px;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.senha-logo-dot { width: 8px; height: 8px; border-radius: 50%; background: #1EA0C8; }
+.senha-titulo {
+  font-size: 1.1rem; font-weight: 700; color: #1D1D1B;
+  margin: 18px 0 6px;
+}
+.senha-sub {
+  font-size: 0.8rem; color: #6B7A99; margin-bottom: 28px; line-height: 1.5;
+}
+.senha-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1.5px solid #E2EAF4;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: 'Inter', sans-serif;
+  color: #1D1D1B;
+  outline: none;
+  text-align: center;
+  letter-spacing: 2px;
+  transition: border-color .2s;
+  margin-bottom: 14px;
+}
+.senha-input:focus { border-color: #0072BA; }
+.senha-btn {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #253474, #0073BA);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  transition: opacity .2s;
+}
+.senha-btn:hover { opacity: .88; }
+.senha-erro {
+  display: none;
+  margin-top: 12px;
+  background: #FCEDEF;
+  color: #D63B54;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.senha-rodape {
+  margin-top: 20px;
+  font-size: 0.7rem;
+  color: #B0BAD0;
+}
+
+/* ─── INSIGHT GRID ─── */
+.insight-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.insight-card {
+  background:var(--bg); border:1px solid var(--border);
+  border-radius:10px; padding:16px 18px;
+  font-size:.82rem; line-height:1.65; color:#3A4460;
+}
+.insight-card.ic-red   { background:var(--red-bg);    border-color:#F5BBC5; }
+.insight-card.ic-green { background:var(--green-bg);  border-color:#9FDFCA; }
+.insight-card.ic-blue  { background:#EEF4FF;          border-color:#BDD9F5; }
+.insight-card.ic-warn  { background:var(--yellow-bg); border-color:#F5D99B; }
+.insight-title { font-weight:700; font-size:.84rem; color:var(--profundo); margin-bottom:6px; display:flex; align-items:center; gap:6px; }
+.t-red  { color:var(--red);    font-weight:600; }
+.t-grn  { color:var(--green);  font-weight:600; }
+.t-blu  { color:var(--azul);   font-weight:600; }
+.t-ylw  { color:var(--yellow); font-weight:600; }
+
+/* ─── FILTER TABS ─── */
+.filter-bar { display:flex; gap:6px; margin-bottom:16px; flex-wrap:wrap; }
+.ftab {
+  font-size:.72rem; font-weight:600; padding:5px 14px; border-radius:20px;
+  border:1px solid var(--border); background:var(--white); color:var(--muted);
+  cursor:pointer; transition:.15s;
+}
+.ftab:hover, .ftab.active { background:var(--azul); color:white; border-color:var(--azul); }
+</style>
+</head>
+<body>
+
+<!-- ── TELA DE SENHA ── -->
+<div id="tela-senha">
+  <div class="senha-card">
+    <div class="senha-logo"><div class="senha-logo-dot"></div>CPAPS</div>
+    <div class="senha-titulo">Área Restrita</div>
+    <div class="senha-sub">Esta página contém informações comerciais confidenciais.<br>Digite a senha para continuar.</div>
+    <input id="campo-senha" class="senha-input" type="password" placeholder="••••••••" autocomplete="off"/>
+    <button id="btn-entrar" class="senha-btn">Entrar</button>
+    <div id="msg-erro" class="senha-erro">Senha incorreta. Tente novamente.</div>
+    <div class="senha-rodape">CPAPS · Analytics & Pricing · 2026</div>
+  </div>
+</div>
+
+<!-- ── CONTEÚDO PRINCIPAL ── -->
+<div id="conteudo-principal">
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-logo">
+    <div class="dot"></div>
+    CPAPS
+    <span style="font-weight:300;color:var(--muted);font-size:.8rem">/ Analytics</span>
+  </div>
+  <nav class="topbar-nav">
+    <a href="#overview">Visão Geral</a>
+    <a href="#concorrencia">Concorrência</a>
+    <a href="#produtos">Produtos</a>
+    <a href="#diagnostico">Diagnóstico</a>
+    <a href="#acoes">Plano de Ação</a>
+  </nav>
+  <div class="topbar-badge">Jan–Mai 2025 vs 2026</div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-circle"></div>
+  <div class="hero-circle2"></div>
+  <div class="hero-eyebrow"><span></span> E-Commerce · Análise Comercial</div>
+  <h1>Venda · Preço · Margem</h1>
+  <p class="hero-sub">Comparativo de performance por produto — Janeiro a Maio 2025 vs 2026</p>
+  <div class="hero-chips">
+    <div class="hero-chip">41 produtos analisados</div>
+    <div class="hero-chip">405 registros</div>
+    <div class="hero-chip">Canal E-commerce</div>
+    <div class="hero-chip">CPAP · VPAP · BiPAP · Máscaras · Acessórios</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- ── ALERT ── -->
+<div class="alert-box" id="overview">
+  ⭐ <strong>Sinal positivo de marca:</strong> Mesmo com concorrentes praticando preços menores nos marketplaces, a CPAPS continua vendendo — e em volume expressivo. Isso é evidência de marca forte e confiança consolidada junto ao paciente. O desafio não é competir por preço, mas <strong>usar essa força para crescer</strong> e ao mesmo tempo recuperar a margem que foi perdida em coberturas desnecessárias e descontos reativos. Faturamento: R$ 22,76M (2025) → R$ 22,04M (2026) com queda de -3,2% — administrável e reversível com os ajustes certos.
+</div>
+
+<!-- ── KPIs ── -->
+<div class="kpi-grid">
+  <div class="kpi">
+    <div class="kpi-icon">💰</div>
+    <div class="kpi-label">Faturamento Total</div>
+    <div class="kpi-v25">R$ 22,76M <span class="kpi-yr">2025</span></div>
+    <div class="kpi-v26">R$ 22,04M <span class="kpi-yr">2026</span></div>
+    <div class="kpi-delta delta-neg">▼ -3,2%</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-icon">📊</div>
+    <div class="kpi-label">Margem Total (R$)</div>
+    <div class="kpi-v25">R$ 6,50M <span class="kpi-yr">2025</span></div>
+    <div class="kpi-v26">R$ 6,44M <span class="kpi-yr">2026</span></div>
+    <div class="kpi-delta delta-neg">▼ -0,9%</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-icon">📈</div>
+    <div class="kpi-label">Margem % s/ Faturamento</div>
+    <div class="kpi-v25">28,6% <span class="kpi-yr">2025</span></div>
+    <div class="kpi-v26">29,2% <span class="kpi-yr">2026</span></div>
+    <div class="kpi-delta delta-pos">▲ +0,6 pp</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-icon">📦</div>
+    <div class="kpi-label">Itens Vendidos</div>
+    <div class="kpi-v25">56.571 <span class="kpi-yr">2025</span></div>
+    <div class="kpi-v26">53.707 <span class="kpi-yr">2026</span></div>
+    <div class="kpi-delta delta-neg">▼ -5,1%</div>
+  </div>
+</div>
+
+<!-- ── CHARTS ── -->
+<div class="section">
+  <div class="sec-head">
+    <span class="sec-icon">📅</span>
+    <span class="sec-title">Evolução Mensal</span>
+    <div class="sec-line"></div>
+  </div>
+  <div class="charts-row">
+    <div class="chart-wrap">
+      <div class="chart-label">Faturamento (R$ MM)</div>
+      <div class="legend">
+        <div class="leg-item"><div class="leg-dot" style="background:var(--profundo)"></div>2025</div>
+        <div class="leg-item"><div class="leg-dot" style="background:var(--ciano)"></div>2026</div>
+      </div>
+      <svg viewBox="0 0 560 220" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="b25" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#253373"/><stop offset="100%" stop-color="#0072BA"/></linearGradient>
+          <linearGradient id="b26" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1EA0C8"/><stop offset="100%" stop-color="#7AC8E8"/></linearGradient>
+        </defs>
+        <line x1="52" y1="10" x2="52" y2="175" stroke="#E2EAF4"/>
+        <line x1="52" y1="175" x2="545" y2="175" stroke="#E2EAF4"/>
+        <line x1="52" y1="50"  x2="545" y2="50"  stroke="#F0F4FA" stroke-dasharray="4,4"/>
+        <line x1="52" y1="90"  x2="545" y2="90"  stroke="#F0F4FA" stroke-dasharray="4,4"/>
+        <line x1="52" y1="130" x2="545" y2="130" stroke="#F0F4FA" stroke-dasharray="4,4"/>
+        <text x="46" y="53"  text-anchor="end" font-size="9" fill="#9AA8C0" font-family="Inter,sans-serif">6M</text>
+        <text x="46" y="93"  text-anchor="end" font-size="9" fill="#9AA8C0" font-family="Inter,sans-serif">4M</text>
+        <text x="46" y="133" text-anchor="end" font-size="9" fill="#9AA8C0" font-family="Inter,sans-serif">2M</text>
+        <!-- scale: 0=175 6M=50 → 1M=20.83px | x centers: 100,200,300,400,500 -->
+        <!-- 2025: Jan3.99→93.1 Fev3.88→94.4 Mar5.48→61.5 Abr4.48→81.8 Mai4.92→73.2 -->
+        <rect x="72"  y="93"  width="22" height="82"  fill="url(#b25)" rx="3"/>
+        <rect x="172" y="94"  width="22" height="81"  fill="url(#b25)" rx="3"/>
+        <rect x="272" y="62"  width="22" height="113" fill="url(#b25)" rx="3"/>
+        <rect x="372" y="82"  width="22" height="93"  fill="url(#b25)" rx="3"/>
+        <rect x="472" y="73"  width="22" height="102" fill="url(#b25)" rx="3"/>
+        <!-- 2026: Jan3.82→95.4 Fev3.80→95.8 Mar5.64→57.6 Abr3.70→98.1 Mai5.08→69.4 -->
+        <rect x="96"  y="96"  width="22" height="79"  fill="url(#b26)" rx="3"/>
+        <rect x="196" y="96"  width="22" height="79"  fill="url(#b26)" rx="3"/>
+        <rect x="296" y="58"  width="22" height="117" fill="url(#b26)" rx="3"/>
+        <rect x="396" y="98"  width="22" height="77"  fill="url(#b26)" rx="3"/>
+        <rect x="496" y="70"  width="22" height="105" fill="url(#b26)" rx="3"/>
+        <!-- deltas -->
+        <text x="109" y="88" text-anchor="middle" font-size="8.5" fill="#D63B54" font-weight="600" font-family="Inter,sans-serif">-4,3%</text>
+        <text x="209" y="90" text-anchor="middle" font-size="8.5" fill="#D63B54" font-weight="600" font-family="Inter,sans-serif">-2,0%</text>
+        <text x="309" y="52" text-anchor="middle" font-size="8.5" fill="#0E9E6E" font-weight="600" font-family="Inter,sans-serif">+2,9%</text>
+        <text x="409" y="76" text-anchor="middle" font-size="8.5" fill="#D63B54" font-weight="600" font-family="Inter,sans-serif">-17,5%</text>
+        <text x="509" y="64" text-anchor="middle" font-size="8.5" fill="#0E9E6E" font-weight="600" font-family="Inter,sans-serif">+3,2%</text>
+        <!-- labels -->
+        <text x="109" y="192" text-anchor="middle" font-size="10" fill="#6B7A99" font-family="Inter,sans-serif">Janeiro</text>
+        <text x="209" y="192" text-anchor="middle" font-size="10" fill="#6B7A99" font-family="Inter,sans-serif">Fevereiro</text>
+        <text x="309" y="192" text-anchor="middle" font-size="10" fill="#6B7A99" font-family="Inter,sans-serif">Março</text>
+        <text x="409" y="192" text-anchor="middle" font-size="10" fill="#6B7A99" font-family="Inter,sans-serif">Abril</text>
+        <text x="509" y="192" text-anchor="middle" font-size="10" fill="#6B7A99" font-family="Inter,sans-serif">Maio</text>
+      </svg>
+    </div>
+    <div class="chart-wrap">
+      <div class="chart-label">Margem % por Mês</div>
+      <div class="legend">
+        <div class="leg-item"><div class="leg-dot" style="background:var(--profundo);border-radius:50%"></div>2025</div>
+        <div class="leg-item" style="gap:5px"><svg width="16" height="10"><line x1="0" y1="5" x2="16" y2="5" stroke="#1EA0C8" stroke-width="2" stroke-dasharray="4,2"/></svg>2026</div>
+      </div>
+      <svg viewBox="0 0 280 220" xmlns="http://www.w3.org/2000/svg">
+        <line x1="28" y1="10" x2="28" y2="175" stroke="#E2EAF4"/>
+        <line x1="28" y1="175" x2="268" y2="175" stroke="#E2EAF4"/>
+        <!-- scale 20%=175 35%=50 → 1pp=8.33px | xs:55,105,155,205,255 -->
+        <line x1="28" y1="90"  x2="268" y2="90"  stroke="#F0F4FA" stroke-dasharray="3,3"/>
+        <line x1="28" y1="134" x2="268" y2="134" stroke="#F0F4FA" stroke-dasharray="3,3"/>
+        <text x="24" y="93"  text-anchor="end" font-size="8" fill="#9AA8C0">30%</text>
+        <text x="24" y="137" text-anchor="end" font-size="8" fill="#9AA8C0">25%</text>
+        <!-- 2025: 27.8→133 28.6→124 28.7→123 29.7→115 28.0→133 -->
+        <polyline points="55,133 105,124 155,123 205,115 255,133" stroke="var(--profundo)" stroke-width="2" fill="none"/>
+        <circle cx="55"  cy="133" r="3.5" fill="var(--profundo)"/>
+        <circle cx="105" cy="124" r="3.5" fill="var(--profundo)"/>
+        <circle cx="155" cy="123" r="3.5" fill="var(--profundo)"/>
+        <circle cx="205" cy="115" r="3.5" fill="var(--profundo)"/>
+        <circle cx="255" cy="133" r="3.5" fill="var(--profundo)"/>
+        <!-- 2026: 29.0→124 30.3→113 28.8→122 30.6→111 28.1→132 -->
+        <polyline points="55,124 105,113 155,122 205,111 255,132" stroke="var(--ciano)" stroke-width="2" fill="none" stroke-dasharray="5,3"/>
+        <circle cx="55"  cy="124" r="3.5" fill="var(--ciano)"/>
+        <circle cx="105" cy="113" r="3.5" fill="var(--ciano)"/>
+        <circle cx="155" cy="122" r="3.5" fill="var(--ciano)"/>
+        <circle cx="205" cy="111" r="3.5" fill="var(--ciano)"/>
+        <circle cx="255" cy="132" r="3.5" fill="var(--ciano)"/>
+        <text x="55"  y="192" text-anchor="middle" font-size="9" fill="#6B7A99">Jan</text>
+        <text x="105" y="192" text-anchor="middle" font-size="9" fill="#6B7A99">Fev</text>
+        <text x="155" y="192" text-anchor="middle" font-size="9" fill="#6B7A99">Mar</text>
+        <text x="205" y="192" text-anchor="middle" font-size="9" fill="#6B7A99">Abr</text>
+        <text x="255" y="192" text-anchor="middle" font-size="9" fill="#6B7A99">Mai</text>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- ── CENÁRIO COMPETITIVO ── -->
+<div class="section" id="concorrencia">
+  <div class="sec-head">
+    <span class="sec-icon">🏆</span>
+    <span class="sec-title">Cenário Competitivo · Força de Marca em Evidência</span>
+    <div class="sec-line"></div>
+  </div>
+
+  <!-- BRAND STRENGTH HIGHLIGHT -->
+  <div style="background:linear-gradient(135deg,#EEF6FF,#F0FAFF);border:1px solid #BDD9F5;border-left:4px solid var(--azul);border-radius:10px;padding:18px 22px;margin-bottom:16px;font-size:.85rem;line-height:1.7;color:#2C3E6B;">
+    💡 <strong>O dado mais importante desta análise:</strong> os concorrentes chegaram com preços mais baixos nos marketplaces, parte dos clientes compra diretamente por lá — e ainda assim a CPAPS continua vendendo em escala. Isso não é acidente: é marca. O paciente que escolhe a CPAPS mesmo mais caro está comprando confiança, reputação e histórico. <strong>Esse ativo precisa ser reconhecido, protegido e usado como alavanca de crescimento.</strong>
+  </div>
+
+  <div class="comp-grid">
+    <div class="comp-card highlight">
+      <div class="comp-title">📍 O que o mercado está fazendo</div>
+      <div class="mkt-chips">
+        <span class="mkt-chip chip-ml">Mercado Livre</span>
+        <span class="mkt-chip chip-sh">Shopee</span>
+        <span class="mkt-chip chip-mg">Magazine Luiza</span>
+        <span class="mkt-chip chip-am">Amazon</span>
+      </div>
+      Novos entrantes — revendedores, distribuidores regionais e importadores — estão listando os mesmos produtos com preços menores. Uma parte dos clientes vai direto a esses canais sem nem considerar suporte ou garantia: querem só o preço. Isso já acontece e vai continuar acontecendo. A variável que a CPAPS controla não é o preço do concorrente — é como posiciona e comunica o seu próprio valor.
+    </div>
+
+    <div class="comp-card ok">
+      <div class="comp-title">✅ A prova de que a marca sustenta preço</div>
+      Se a CPAPS vendesse somente porque tem o menor preço, a chegada dos concorrentes teria derrubado o volume muito mais do que -5,1% nos itens. Não derrubou. Isso significa que há uma base sólida de clientes que compra pela marca — e esse grupo tem tudo para crescer com a estratégia certa. <strong>O objetivo agora é ampliar esse grupo, não abrir mão da margem para disputar com quem compra só por preço.</strong>
+    </div>
+
+    <div class="comp-card warn">
+      <div class="comp-title">⚠️ Onde a cobertura de preço está custando caro</div>
+      Quando a equipe comercial decide cobrir uma oferta de marketplace, o resultado imediato é venda. O custo invisível é maior: o ticket cai (DreamWear -31%, WISP -25%), a margem comprime (-15 a -19 pp) e o cliente aprende que pode trazer um print para negociar. Cobrir pontualmente pode fazer sentido — mas como padrão, vira um ciclo que corrói margem sem ampliar a base de clientes.
+    </div>
+
+    <div class="comp-card alert">
+      <div class="comp-title">🚀 Alavanca: usar a força de marca para crescer</div>
+      O fato de clientes pagarem mais pela CPAPS é o maior argumento de marketing disponível. Isso pode ser convertido em: reputação explícita nas páginas de produto, depoimentos de pacientes, conteúdo de autoridade em terapia do sono, programa de indicação médica e campanhas que reforcem o porquê de comprar com quem entende do assunto. <strong>Crescimento via marca custa menos do que crescimento via desconto — e constrói uma base mais sólida.</strong>
+    </div>
+  </div>
+</div>
+
+<!-- ── PRODUCT TABLE ── -->
+<div class="section" id="produtos">
+  <div class="sec-head">
+    <span class="sec-icon">📦</span>
+    <span class="sec-title">Desempenho Individual por Produto — Todos os 41 SKUs</span>
+    <div class="sec-line"></div>
+  </div>
+
+  <table class="main-table">
+    <thead>
+      <tr>
+        <th style="width:32%">Produto</th>
+        <th>Itens 2025</th>
+        <th>Itens 2026</th>
+        <th>Δ Itens</th>
+        <th>Ticket 2025</th>
+        <th>Ticket 2026</th>
+        <th>Δ Ticket</th>
+        <th>Marg.% 2025</th>
+        <th>Marg.% 2026</th>
+        <th>Δ Margem</th>
+      </tr>
+    </thead>
+    <tbody>
+
+    <!-- ─── CPAPs / VPAPs / BiPAP ─── -->
+    <tr class="group-header"><td colspan="10">CPAPs · VPAPs · BiPAP</td></tr>
+
+    <tr>
+      <td><span class="cat-tag ct-cpap">CPAP</span><span class="prod-name">AirSense 10 AutoSet c/ Umid. — ResMed</span></td>
+      <td class="num">1.875</td><td class="num">1.799</td>
+      <td><span class="pill p-dn">▼ -4%</span></td>
+      <td class="num">R$ 4.271</td><td class="num">R$ 3.750</td>
+      <td><span class="pill p-dn">▼ -12%</span></td>
+      <td class="num">23,2%</td><td class="num">24,6%</td>
+      <td><span class="pill p-up">+1,4 pp</span></td>
+    </tr>
+
+    <tr class="new-prod">
+      <td><span class="cat-tag ct-cpap">CPAP</span><span class="prod-name" style="color:var(--azul)">AirSense 11 AutoSet c/ Umid. — ResMed</span> <span class="pill p-new">NOVO 2026</span></td>
+      <td class="num" style="color:var(--muted)">—</td><td class="num" style="color:var(--azul);font-weight:700">397</td>
+      <td><span class="pill p-new">Novo</span></td>
+      <td class="num" style="color:var(--muted)">—</td><td class="num" style="color:var(--azul);font-weight:700">R$ 5.929</td>
+      <td>—</td>
+      <td class="num" style="color:var(--muted)">—</td><td class="num" style="color:var(--green);font-weight:700">32,4%</td>
+      <td><span class="pill p-up">⭐ Âncora</span></td>
+    </tr>
+
+    <tr>
+      <td><span class="cat-tag ct-cpap">CPAP</span><span class="prod-name">DreamStation Auto c/ Umid. 3G — Philips</span></td>
+      <td class="num">653</td><td class="num">647</td>
+      <td><span class="pill p-flat">-1%</span></td>
+      <td class="num">R$ 3.220</td><td class="num">R$ 2.791</td>
+      <td><span class="pill p-dn">▼ -13%</span></td>
+      <td class="num">32,2%</td><td class="num">29,0%</td>
+      <td><span class="pill p-dn">-3,2 pp</span></td>
+    </tr>
+
+    <tr>
+      <td><span class="cat-tag ct-cpap">CPAP</span><span class="prod-name">AirSense 10 COM Umid. — ResMed</span></td>
+      <td class="num">482</td><td class="num">420</td>
+      <td><span class="pill p-dn">▼ -13%</span></td>
+      <td class="num">R$ 3.114</td><td class="num">R$ 2.881</td>
+      <td><span class="pill p-dn">▼ -7%</span></td>
+      <td class="num">20,7%</td><td class="num">25,7%</td>
+      <td><span class="pill p-up">+5,0 pp</span></td>
+    </tr>
+
+    <tr>
+      <td><span class="cat-tag ct-cpap">CPAP</span><span class="prod-name">AirMini AutoSet — ResMed</span></td>
+      <td class="num">252</td><td class="num">259</td>
+      <td><span class="pill p-up">+3%</span></td>
+      <td class="num">R$ 5.874</td><td class="num">R$ 5.463</td>
+      <td><span class="pill p-dn">▼ -7%</span></td>
+      <td class="num">34,5%</td><td class="num">35,7%</td>
+      <td><span class="pill p-up">+1,2 pp</span></td>
+    </tr>
+
+    <tr class="crit-row">
+      <td><span class="cat-tag ct-cpap">CPAP</span><span class="prod-name">DreamStation Auto s/ modem — Philips</span></td>
+      <td class="num">463</td><td class="num" style="color:var(--red)">166</td>
+      <td><span class="pill p-crit">▼ -64%</span></td>
+      <td class="num">R$ 2.630</td><td class="num">R$ 2.211</td>
+      <td><span class="pill p-dn">▼ -16%</span></td>
+      <td class="num">33,7%</td><td class="num">30,6%</td>
+      <td><span class="pill p-dn">-3,1 pp</span></td>
+    </tr>
+
+    <tr>
+      <td><span class="cat-tag ct-cpap">CPAP</span><span class="prod-name">AirSense 10 Elite c/ Umid. — ResMed</span></td>
+      <td class="num">202</td><td class="num">175</td>
+      <td><span class="pill p-dn">▼ -13%</span></td>
+      <td class="num">R$ 3.565</td><td class="num">R$ 3.376</td>
+      <td><span class="pill p-dn">▼ -5%</span></td>
+      <td class="num">18,3%</td><td class="num">27,9%</td>
+      <td><span class="pill p-up">+9,6 pp</span></td>
+    </tr>
+
+    <tr>
+      <td><span class="cat-tag ct-cpap">CPAP</span><span class="prod-name">AirSense 10 AutoSet for Her c/ Umid. — ResMed</span></td>
+      <td class="num">171</td><td class="num">160</td>
+      <td><span class="pill p-flat">-6%</span></td>
+      <td class="num">R$ 4.278</td><td class="num">R$ 3.878</td>
+      <td><span class="pill p-dn">▼ -9%</span></td>
+      <td class="num">23,0%</td><td class="num">28,1%</td>
+      <td><span class="pill p-up">+5,1 pp</span></td>
+    </tr>
+
+    <tr>
+      <td><span class="cat-tag ct-vpap">VPAP</span><span class="prod-name">AirCurve 10 VAuto c/ Umid. — ResMed</span></td>
+      <td class="num">35</td><td class="num">36</td>
+      <td><span class="pill p-flat">+3%</span></td>
+      <td class="num">R$ 7.953</td><td class="num">R$ 7.415</td>
+      <td><span class="pill p-dn">▼ -7%</span></td>
+      <td class="num">19,2%</td><td class="num">28,2%</td>
+      <td><span class="pill p-up">+9,0 pp</span></td>
+    </tr>
+
+    <tr>
+      <td><span class="cat-tag ct-vpap">VPAP</span><span class="prod-name">AirCurve 10 ST-A c/ Umid. — ResMed</span></td>
+      <td class="num">1</td><td class="num">2</td>
+      <td><span class="pill p-up">+100%</span></td>
+      <td class="num">R$ 17.801</td><td class="num">R$ 13.765</td>
+      <td><span class="pill p-dn">▼ -23%</span></td>
+      <td class="num">23,5%</td><td class="num">19,7%</td>
+      <td><span class="pill p-dn">-3,8 pp</span></td>
+    </tr>
+
+    <tr>
+      <td><span class="cat-tag ct-cpap">BiPAP</span><span class="prod-name">DreamStation AVAPS — Philips</span></td>
+      <td class="num">1</td><td class="num">19</td>
+      <td><span class="pill p-up">+1800%</span></td>
+      <td class="num">R$ 9.891</td><td class="num">R$ 8.316</td>
+      <td><span class="pill p-dn">▼ -16%</span></td>
+      <td class="num">20,5%</td><td class="num">32,0%</td>
+      <td><span class="pill p-up">+11,5 pp</span></td>
+    </tr>
+
+    <!-- ─── MÁSCARAS ─── -->
+    <tr class="group-header"><td colspan="10">Máscaras</td></tr>
+
+    <tr class="crit-row">
+      <td><span class="cat-tag ct-mask">MÁSCARA</span><span class="prod-name">Nasal DreamWear</span></td>
+      <td class="num">3.476</td><td class="num">4.386</td>
+      <td><span class="pill p-up">▲ +26%</span></td>
+      <td class="num">R$ 414</td><td class="num" style="color:var(--red)">R$ 286</td>
+      <td><span class="pill p-crit">▼ -31% 🚨</span></td>
+      <td class="num">44,1%</td><td class="num" style="color:var(--red)">28,9%</td>
+      <td><span class="pill p-crit">-15,2 pp</span></td>
+    </tr>
+
+    <tr class="crit-row">
+      <td><span class="cat-tag ct-mask">MÁSCARA</span><span class="prod-name">Nasal WISP Tecido</span></td>
+      <td class="num">1.038</td><td class="num">1.491</td>
+      <td><span class="pill p-up">▲ +44%</span></td>
+      <td class="num">R$ 405</td><td class="num" style="color:var(--red)">R$ 306</td>
+      <td><span class="pill p-crit">▼ -24% 🚨</span></td>
+      <td class="num">51,8%</td><td class="num" style="color:var(--red)">32,8%</td>
+      <td><span class="pill p-crit">-19,0 pp</span></td>
+    </tr>
+
+    <tr>
+      <td><span class="cat-tag ct-mask">MÁSCARA</span><span class="prod-name">Nasal AirFit N30i Médio — ResMed</span></td>
+      <td class="num">905</td><td class="num">873</td>
+      <td><span class="pill p-flat">-4%</span></td>
+      <td class="num">R$ 540</td><td class="num">R$ 461</td>
+      <td><span class="pill p-dn">▼ -15%</span></td>
+      <td class="num">23,9%</td><td class="num">29,7%</td>
+      <td><span class="pill p-up">+5,8 pp</span></td>
+    </tr>
+
+    <tr>
+      <td><span class="cat-tag ct-mask">MÁSCARA</span><span class="prod-name">Nasal Mirage FX Padrão — ResMed</span></td>
+      <td class="num">1.374</td><td class="num">537</td>
+      <td><span class="pill p-crit">▼ -61%</span></td>
+      <td class="num">R$ 345</td><td class="num">R$ 358</td>
+      <td><span class="pill p-flat">+4%</span></td>
+      <td class="num">31,7%</td><td class="num">39,4%</td>
+      <td><span class="pill p-up">+7,7 pp</span></td>
+    </tr>
+
+    <tr>
+      <td><span class="cat-tag ct-mask">MÁSCARA</span><span class="prod-name">Nasal AirFit N20 Médio — ResMed</span></td>
+      <td class="num">834</td><td class="num">513</td>
+      <td><span class="pill p-dn">▼ -38%</span></td>
+      <td class="num">R$ 434</td><td class="num">R$ 396</td>
+      <td><span class="pill p-dn">▼ -9%</span></td>
+      <td class="num">27,6%</td><td class="num">35,1%</td>
+      <td><span class="pill p-up">+7,5 pp</span></td>
+    </tr>
+
+    <tr>
+      <td><span class="cat-tag ct-mask">MÁSCARA</span><span class="prod-name">Nasal AirFit P10 — ResMed</span></td>
+      <td class="num">704</td><td class="num">699</td>
+      <td><span class="pill p-flat">-1%</span></td>
+      <td class="num">R$ 450</td><td class="num">R$ 384</td>
+      <td><span class="pill p-dn">▼ -15%</span></td>
+      <td class="num">14,4%</td><td class="num">23,4%</td>
+      <td><span class="pill p-up">+9,0 pp</span></td>
+    </tr>
+
+    <tr>
+      <td><span class="cat-tag ct-mask">MÁSCARA</span><span class="prod-name">Nasal AirFit P30i Médio — ResMed</span></td>
+      <td class="num">545</td><td class="num">674</td>
+      <td><span class="pill p-up">▲ +24%</span></td>
+      <td class="num">R$ 557</td><td class="num">R$ 491</td>
+      <td><span class="pill p-dn">▼ -12%</span></td>
+      <td class="num">20,7%</td><td class="num">33,8%</td>
+      <td><span class="pill p-up">+13,1 pp</span></td>
+    </tr>
+
+    <tr>
+      <td><span class="cat-tag ct-mask">MÁSCARA</span><span class="prod-name">Nasal Swift FX — ResMed</span></td>
+      <td class="num">609</td><td class="num">405</td>
+      <td><span class="pill p-dn">▼ -33%</span></td>
+      <td class="num">R$ 439</td><td class="num">R$ 418</td>
+      <td><span class="pill p-dn">▼ -5%</span></td>
+      <td class="num">30,8%</td><td class="num">30,0%</td>
+      <td><span class="pill p-flat">-0,8 pp</span></td>
+    </tr>
+
+    <tr>
+      <td><span class="cat-tag ct-mask">MÁSCARA</span><span class="prod-name">Nasal AirTouch N30i — ResMed</span></td>
+      <td class="num">130</td><td class="num">178</td>
+      <td><span class="pill p-up">▲ +37%</span></td>
+      <td class="num">R$ 640</td><td class="num">R$ 574</td>
+      <td><span class="pill p-dn">▼ -10%</span></td>
+      <td class="num">30,0%</td><td class="num">36,2%</td>
+      <td><span class="pill p-up">+6,2 pp</span></td>
+    </tr>
+
+    <tr>
+      <td><span class="cat-tag ct-mask">MÁSCARA</span><span class="prod-name">Nasal AirFit P10 para AirMini — ResMed</span></td>
+      <td class="num">117</td><td class="num">111</td>
+      <td><span class="pill p-flat">-5%</span></td>
+      <td class="num">R$ 969</td><td class="num">R$ 890</td>
+      <td><span class="pill p-dn">▼ -8%</span></td>
+      <td class="num">28,3%</td><td class="num">36,8%</td>
+      <td><span class="pill p-up">+8,5 pp</span></td>
+    </tr>
+
+    <tr>
+      <td><span class="cat-tag ct-mask">MÁSCARA</span><span class="prod-name">Nasal AirFit N20 Grande — ResMed</span></td>
+      <td class="num">388</td><td class="num">243</td>
+      <td><span class="pill p-dn">▼ -37%</span></td>
+      <td class="num">R$ 429</td><td class="num">R$ 393</td>
+      <td><span class="pill p-dn">▼ -8%</span></td>
+      <td class="num">24,6%</td><td class="num">36,6%</td>
+      <td><span class="pill p-up">+12,0 pp</span></td>
+    </tr>
+
+    <tr>
+      <td><span class="cat-tag ct-mask">MÁSCARA</span><span class="prod-name">Nasal AirFit N30i Pequeno — ResMed</span></td>
+      <td class="num">138</td><td class="num">92</td>
+      <td><span class="pill p-dn">▼ -33%</span></td>
+      <td class="num">R$ 548</td><td class="num">R$ 473</td>
+      <td><span class="pill p-dn">▼ -14%</span></td>
+      <td class="num">26,0%</td><td class="num">54,2%</td>
+      <td><span class="pill p-up">+28,2 pp</span></td>
+    </tr>
+
+    <tr>
+      <td><span class="cat-tag ct-mask">MÁSCARA</span><span class="prod-name">Nasal Mirage FX Largo — ResMed</span></td>
+      <td class="num">342</td><td class="num">188</td>
+      <td><span class="pill p-dn">▼ -45%</span></td>
+      <td class="num">R$ 337</td><td class="num">R$ 359</td>
+      <td><span class="pill p-flat">+7%</span></td>
+      <td class="num">32,6%</td><td class="num">40,2%</td>
+      <td><span class="pill p-up">+7,6 pp</span></td>
+    </tr>
+
+    <tr>
+      <td><span class="cat-tag ct-mask">MÁSCARA</span><span class="prod-name">Nasal Pico Pequeno/Médio</span></td>
+      <td class="num">119</td><td class="num">78</td>
+      <td><span class="pill p-dn">▼ -34%</span></td>
+      <td class="num">R$ 280</td><td class="num">R$ 253</td>
+      <td><span class="pill p-dn">▼ -10%</span></td>
+      <td class="num">55,5%</td><td class="num">47,6%</td>
+      <td><span class="pill p-dn">-7,9 pp</span></td>
+    </tr>
+
+    <tr>
+      <td><span class="cat-tag ct-mask">MÁSCARA</span><span class="prod-name">Nasal Pico Grande</span></td>
+      <td class="num">278</td><td class="num">186</td>
+      <td><span class="pill p-dn">▼ -33%</span></td>
+      <td class="num">R$ 285</td><td class="num">R$ 257</td>
+      <td><span class="pill p-dn">▼ -10%</span></td>
+      <td class="num">55,6%</td><td class="num">46,0%</td>
+      <td><span class="pill p-dn">-9,6 pp</span></td>
+    </tr>
+
+    <tr>
+      <td><span class="cat-tag ct-mask">MÁSCARA</span><span class="prod-name">Facial AirFit F20 Médio — ResMed</span></td>
+      <td class="num">122</td><td class="num">243</td>
+      <td><span class="pill p-up">▲ +99%</span></td>
+      <td class="num">R$ 719</td><td class="num">R$ 618</td>
+      <td><span class="pill p-dn">▼ -14%</span></td>
+      <td class="num">30,3%</td><td class="num">31,0%</td>
+      <td><span class="pill p-flat">+0,7 pp</span></td>
+    </tr>
+
+    <tr>
+      <td><span class="cat-tag ct-mask">MÁSCARA</span><span class="prod-name">Facial AirFit F20 Grande — ResMed</span></td>
+      <td class="num">146</td><td class="num">143</td>
+      <td><span class="pill p-flat">-2%</span></td>
+      <td class="num">R$ 697</td><td class="num">R$ 702</td>
+      <td><span class="pill p-flat">+1%</span></td>
+      <td class="num">24,1%</td><td class="num">36,7%</td>
+      <td><span class="pill p-up">+12,6 pp</span></td>
+    </tr>
+
+    <tr>
+      <td><span class="cat-tag ct-mask">MÁSCARA</span><span class="prod-name">Facial Mirage Quattro Médio — ResMed</span></td>
+      <td class="num">147</td><td class="num">178</td>
+      <td><span class="pill p-up">▲ +21%</span></td>
+      <td class="num">R$ 755</td><td class="num">R$ 636</td>
+      <td><span class="pill p-dn">▼ -16%</span></td>
+      <td class="num">30,4%</td><td class="num">31,2%</td>
+      <td><span class="pill p-flat">+0,8 pp</span></td>
+    </tr>
+
+    <tr>
+      <td><span class="cat-tag ct-mask">MÁSCARA</span><span class="prod-name">Facial DreamWear Full Médio — Philips</span></td>
+      <td class="num">135</td><td class="num">124</td>
+      <td><span class="pill p-dn">-8%</span></td>
+      <td class="num">R$ 558</td><td class="num">R$ 519</td>
+      <td><span class="pill p-dn">▼ -7%</span></td>
+      <td class="num">51,9%</td><td class="num">35,7%</td>
+      <td><span class="pill p-crit">-16,2 pp</span></td>
+    </tr>
+
+    <tr>
+      <td><span class="cat-tag ct-mask">MÁSCARA</span><span class="prod-name">N30 Completa p/ AirMini — ResMed</span></td>
+      <td class="num">60</td><td class="num">120</td>
+      <td><span class="pill p-up">▲ +100%</span></td>
+      <td class="num">R$ 1.040</td><td class="num">R$ 874</td>
+      <td><span class="pill p-dn">▼ -16%</span></td>
+      <td class="num">45,7%</td><td class="num">38,5%</td>
+      <td><span class="pill p-dn">-7,2 pp</span></td>
+    </tr>
+
+    <!-- ─── ACESSÓRIOS ─── -->
+    <tr class="group-header"><td colspan="10">Acessórios · Consumíveis · Equipamentos</td></tr>
+
+    <tr>
+      <td><span class="cat-tag ct-acc">ACESS.</span><span class="prod-name">Filtro Nacional CPAP/VPAP S9-S10</span></td>
+      <td class="num">36.386</td><td class="num">32.893</td>
+      <td><span class="pill p-dn">▼ -10%</span></td>
+      <td class="num">R$ 6</td><td class="num" style="color:var(--red)">R$ 5</td>
+      <td><span class="pill p-dn">▼ -17%</span></td>
+      <td class="num">73,0%</td><td class="num">73,5%</td>
+      <td><span class="pill p-flat">+0,5 pp</span></td>
+    </tr>
+
+    <tr>
+      <td><span class="cat-tag ct-acc">ACESS.</span><span class="prod-name">Filtro Original Reutilizável DreamStation</span></td>
+      <td class="num">869</td><td class="num">1.539</td>
+      <td><span class="pill p-up">▲ +77%</span></td>
+      <td class="num">R$ 33</td><td class="num">R$ 37</td>
+      <td><span class="pill p-up">+12%</span></td>
+      <td class="num">58,4%</td><td class="num">49,5%</td>
+      <td><span class="pill p-dn">-8,9 pp</span></td>
+    </tr>
+
+    <tr>
+      <td><span class="cat-tag ct-acc">ACESS.</span><span class="prod-name">Reservatório de Água AirSense 10 — ResMed</span></td>
+      <td class="num">502</td><td class="num">472</td>
+      <td><span class="pill p-flat">-6%</span></td>
+      <td class="num">R$ 408</td><td class="num">R$ 394</td>
+      <td><span class="pill p-dn">▼ -3%</span></td>
+      <td class="num">35,4%</td><td class="num">37,3%</td>
+      <td><span class="pill p-up">+1,9 pp</span></td>
+    </tr>
+
+    <tr>
+      <td><span class="cat-tag ct-acc">ACESS.</span><span class="prod-name">Tubo Original Slimline S9/S10/S11 — ResMed</span></td>
+      <td class="num">1.808</td><td class="num">1.662</td>
+      <td><span class="pill p-dn">▼ -8%</span></td>
+      <td class="num">R$ 88</td><td class="num">R$ 84</td>
+      <td><span class="pill p-dn">▼ -5%</span></td>
+      <td class="num">33,2%</td><td class="num">37,9%</td>
+      <td><span class="pill p-up">+4,7 pp</span></td>
+    </tr>
+
+    <tr>
+      <td><span class="cat-tag ct-acc">ACESS.</span><span class="prod-name">Tubo Aquecido DreamStation</span></td>
+      <td class="num">41</td><td class="num">74</td>
+      <td><span class="pill p-up">▲ +80%</span></td>
+      <td class="num">R$ 455</td><td class="num">R$ 465</td>
+      <td><span class="pill p-flat">+2%</span></td>
+      <td class="num">47,4%</td><td class="num">44,3%</td>
+      <td><span class="pill p-dn">-3,1 pp</span></td>
+    </tr>
+
+    <tr>
+      <td><span class="cat-tag ct-acc">ACESS.</span><span class="prod-name">Traqueia Slim Branco DreamStation — Philips</span></td>
+      <td class="num">74</td><td class="num">186</td>
+      <td><span class="pill p-up">▲ +151%</span></td>
+      <td class="num">R$ 126</td><td class="num">R$ 126</td>
+      <td><span class="pill p-flat">0%</span></td>
+      <td class="num">58,6%</td><td class="num">44,0%</td>
+      <td><span class="pill p-dn">-14,6 pp</span></td>
+    </tr>
+
+    <tr>
+      <td><span class="cat-tag ct-acc">ACESS.</span><span class="prod-name">Escova Nacional de Limpeza</span></td>
+      <td class="num">976</td><td class="num">990</td>
+      <td><span class="pill p-flat">+1%</span></td>
+      <td class="num">R$ 87</td><td class="num" style="color:var(--red)">R$ 69</td>
+      <td><span class="pill p-dn">▼ -21%</span></td>
+      <td class="num">39,1%</td><td class="num">37,5%</td>
+      <td><span class="pill p-flat">-1,6 pp</span></td>
+    </tr>
+
+    <tr>
+      <td><span class="cat-tag ct-acc">EQUIP.</span><span class="prod-name">Concentrador Oxigênio EverFlo 120V — Philips</span></td>
+      <td class="num">99</td><td class="num">193</td>
+      <td><span class="pill p-up">▲ +95%</span></td>
+      <td class="num">R$ 4.762</td><td class="num">R$ 4.191</td>
+      <td><span class="pill p-dn">▼ -12%</span></td>
+      <td class="num">29,5%</td><td class="num">38,9%</td>
+      <td><span class="pill p-up">+9,4 pp</span></td>
+    </tr>
+
+    <tr>
+      <td><span class="cat-tag ct-acc">EQUIP.</span><span class="prod-name">Concentrador Oxigênio EverFlo 230V — Philips</span></td>
+      <td class="num">60</td><td class="num">131</td>
+      <td><span class="pill p-up">▲ +118%</span></td>
+      <td class="num">R$ 4.803</td><td class="num">R$ 4.169</td>
+      <td><span class="pill p-dn">▼ -13%</span></td>
+      <td class="num">27,2%</td><td class="num">20,6%</td>
+      <td><span class="pill p-crit">-6,6 pp</span></td>
+    </tr>
+
+    <tr>
+      <td><span class="cat-tag ct-acc">EQUIP.</span><span class="prod-name">Polissonigráfo ApneaLink Air — ResMed</span></td>
+      <td class="num">14</td><td class="num">25</td>
+      <td><span class="pill p-up">▲ +79%</span></td>
+      <td class="num">R$ 11.057</td><td class="num">R$ 10.210</td>
+      <td><span class="pill p-dn">▼ -8%</span></td>
+      <td class="num">40,0%</td><td class="num">25,9%</td>
+      <td><span class="pill p-crit">-14,1 pp</span></td>
+    </tr>
+
+    </tbody>
+  </table>
+</div>
+
+<!-- ── DIAGNÓSTICO ── -->
+<div class="section" id="diagnostico">
+  <div class="sec-head">
+    <span class="sec-icon">🎯</span>
+    <span class="sec-title">Diagnóstico Estratégico</span>
+    <div class="sec-line"></div>
+  </div>
+  <div class="insight-grid">
+
+    <div class="insight-card ic-red">
+      <div class="insight-title">📉 DreamWear e WISP: volume cresceu, margem desabou</div>
+      DreamWear +26% em itens com ticket -31% (R$414 → R$286) e margem caindo de <span class="t-red">44% para 29%</span>. WISP Tecido +44% em itens com ticket -25% e margem caindo de <span class="t-red">52% para 33%</span>. O crescimento de volume indica que esses produtos têm demanda real e estão sendo buscados — o problema é que as coberturas de preço feitas para não perder a venda estão comprimindo a margem sistematicamente. Vale testar: segurar o preço em parte das vendas para medir qual percentual do volume se mantém sem o desconto.
+    </div>
+
+    <div class="insight-card ic-blue">
+      <div class="insight-title">⭐ Clientes comprando mesmo mais caro: isso é ativo de marca</div>
+      Com concorrentes mais baratos disponíveis nos marketplaces, a base de clientes da CPAPS não migrou em massa. O volume total de itens caiu apenas -5,1% — um recuo modesto diante da pressão competitiva real que o mercado está exercendo. Isso demonstra que existe uma parcela significativa de compradores que escolhe a CPAPS conscientemente, independente do preço. Esse grupo é o alicerce para crescimento: custa menos para reter, tende a indicar e tem LTV mais alto.
+    </div>
+
+    <div class="insight-card ic-blue">
+      <div class="insight-title">⭐ AirSense 11: prova concreta de que preço alto vende</div>
+      Lançado em 2026, o AirSense 11 vendeu 397 unidades em 5 meses a <span class="t-blu">R$ 5.929</span> — 58% acima do AirSense 10 AutoSet — com margem de <span class="t-grn">32,4%</span>. Nenhum marketplace impediu essa venda. O cliente que comprou o 11 não foi pelo menor preço do mercado: foi pela confiança na CPAPS e pela percepção de que vale o investimento. Isso é exatamente o comportamento que deve ser cultivado e escalado em toda a linha.
+    </div>
+
+    <div class="insight-card ic-warn">
+      <div class="insight-title">⚠️ CPAPs: ticket caindo mesmo sem perda relevante de volume</div>
+      AirSense 10 AutoSet: -12% ticket, -4% itens. DreamStation 3G: -13% ticket, -1% itens. O volume está quase estável, mas o preço caiu. Isso indica que os descontos foram concedidos — provavelmente em resposta a pressão competitiva — mas não foram necessários para manter o volume. O cliente ia comprar de qualquer jeito; o desconto foi dado sem contrapartida. Produto com prescrição médica tem demanda inelástica por natureza: o paciente precisa do aparelho, o médico prescreveu — o preço tem papel menor na decisão final.
+    </div>
+
+    <div class="insight-card ic-warn">
+      <div class="insight-title">⚠️ Abril 2026: -17,5% — padrão de demanda antecipada</div>
+      Março 2026 foi positivo (+2,9%), mas Abril despencou -17,5%. O padrão pico/vale sugere que promoções ou coberturas de preço concentradas em Março anteciparam compras e esvaziaram Abril. O efeito colateral é duplo: volatilidade de caixa e erosão do preço de referência — porque a cada ciclo, o cliente aprende que pode esperar pela oferta para comprar mais barato.
+    </div>
+
+    <div class="insight-card ic-blue">
+      <div class="insight-title">💡 Acessórios: oportunidade de margem com risco baixíssimo</div>
+      Filtro Nacional caiu de R$6 para R$5 (-17%) com margem de 73,5%. Escova caiu -21% (R$87 → R$69). São consumíveis de recompra recorrente: o paciente com CPAP precisa do filtro todo mês independente do preço. Um reajuste de 10-15% nesses itens recuperaria <span class="t-grn">+R$80–120K de margem/ano</span> com impacto praticamente nulo no volume — e aqui não há marketplace que concorra com o mesmo nível de recorrência e relacionamento que a CPAPS já tem com seu paciente.
+    </div>
+
+  </div>
+</div>
+
+<!-- ── PLANO DE AÇÃO ── -->
+<div class="section" id="acoes">
+  <div class="sec-head">
+    <span class="sec-icon">🛠️</span>
+    <span class="sec-title">Plano de Ação · Crescimento com Marca + Recuperação de Margem</span>
+    <div class="sec-line"></div>
+  </div>
+  <table class="rec-table">
+    <thead>
+      <tr>
+        <th style="width:4%">#</th>
+        <th style="width:30%">Ação</th>
+        <th style="width:22%">Onde Atua</th>
+        <th style="width:30%">Resultado Esperado</th>
+        <th style="width:14%">Prioridade</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="font-weight:700;color:var(--azul)">01</td>
+        <td><strong>Transformar a fidelidade do cliente em marketing ativo.</strong> Clientes que compram com a CPAPS mesmo mais caro são a prova social mais poderosa disponível. Depoimentos, avaliações, cases e conteúdo de autoridade em terapia do sono atraem mais clientes como eles.</td>
+        <td style="color:var(--azul);font-size:.77rem">Marca · Marketing · Canais digitais</td>
+        <td style="font-size:.77rem">Amplia a base de clientes que compra por confiança, não por preço — aumentando volume sem comprimir margem</td>
+        <td><span class="priority pri-h">🔴 Alta</span></td>
+      </tr>
+      <tr>
+        <td style="font-weight:700;color:var(--azul)">02</td>
+        <td><strong>Posicionar o AirSense 11 como o padrão da linha</strong>, não como exceção. Quem compra o aparelho mais caro sem barganha não vai negociar o AirSense 10 — e a existência do 11 no portfólio ancora o valor percebido da linha inteira.</td>
+        <td style="color:var(--azul);font-size:.77rem">AirSense 11 · AirSense 10 · Jornada de venda</td>
+        <td style="font-size:.77rem">Reduz pressão de desconto no AirSense 10; aumenta ticket médio da linha de CPAPs</td>
+        <td><span class="priority pri-h">🔴 Alta</span></td>
+      </tr>
+      <tr>
+        <td style="font-weight:700;color:var(--azul)">03</td>
+        <td><strong>Reajuste de 10–15% nos acessórios consumíveis</strong> (filtro, escova, tubo, reservatório). O paciente já é cliente, já confia na marca, e troca esses itens com regularidade — a sensibilidade de preço aqui é muito menor do que nos aparelhos.</td>
+        <td style="color:var(--azul);font-size:.77rem">Filtro · Escova · Tubo · Reservatório</td>
+        <td style="font-size:.77rem">+R$ 80–120K de margem estimada/ano. Menor risco de todos os ajustes possíveis</td>
+        <td><span class="priority pri-h">🔴 Alta</span></td>
+      </tr>
+      <tr>
+        <td style="font-weight:700;color:var(--azul)">04</td>
+        <td><strong>Testar preço firme nas máscaras DreamWear e WISP por 60 dias</strong>, medindo quanto do volume se mantém sem cobertura de oferta. Com margem caindo -15 a -19 pp, mesmo uma queda de 20% nos itens ainda entregaria mais margem total do que o cenário atual.</td>
+        <td style="color:var(--azul);font-size:.77rem">DreamWear · WISP Tecido</td>
+        <td style="font-size:.77rem">Dado concreto sobre elasticidade real; potencial de recuperar R$200–300K de margem anual</td>
+        <td><span class="priority pri-h">🔴 Alta</span></td>
+      </tr>
+      <tr>
+        <td style="font-weight:700;color:var(--azul)">05</td>
+        <td><strong>Criar programa de relacionamento com médicos prescritores.</strong> CPAP tem prescrição médica obrigatória. O médico que indica a CPAPS pelo nome é o canal de aquisição mais eficiente — e imune à concorrência de marketplace.</td>
+        <td style="color:var(--azul);font-size:.77rem">Todos os CPAPs · Canal médico</td>
+        <td style="font-size:.77rem">Novos clientes chegando por indicação médica não chegam com print de concorrente — chegam prontos para comprar</td>
+        <td><span class="priority pri-h">🔴 Alta</span></td>
+      </tr>
+      <tr>
+        <td style="font-weight:700;color:var(--azul)">06</td>
+        <td><strong>Estabelecer preço mínimo por produto</strong> e definir internamente quais coberturas de marketplace são autorizadas com critérios claros — não para fechar a porta ao cliente, mas para que o desconto seja uma decisão consciente, não um reflexo.</td>
+        <td style="color:var(--azul);font-size:.77rem">Equipe comercial · Política de preços</td>
+        <td style="font-size:.77rem">Evita concessões desnecessárias em clientes que comprariam no preço cheio; protege a referência de preço da marca</td>
+        <td><span class="priority pri-m">🟡 Média</span></td>
+      </tr>
+      <tr>
+        <td style="font-weight:700;color:var(--azul)">07</td>
+        <td><strong>Redistribuir o esforço promocional:</strong> em vez de grandes descontos pontuais (que criam o pico/vale de Março–Abril), investir em campanhas de conteúdo, SEO e autoridade que atraem o paciente antes dele ir ao marketplace.</td>
+        <td style="color:var(--azul);font-size:.77rem">Calendário comercial · Marketing</td>
+        <td style="font-size:.77rem">Demanda mais estável, ticket médio preservado, base de clientes por marca crescendo mês a mês</td>
+        <td><span class="priority pri-m">🟡 Média</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+</div><!-- /wrap -->
+
+<!-- FOOTER -->
+<div class="footer">
+  <div><span class="footer-brand">CPAPS · Terapia do Sono</span> &nbsp;·&nbsp; Analytics & Pricing · E-Commerce</div>
+  <div>Jan–Mai 2025 vs 2026 · 41 produtos · 405 registros</div>
+  <div>Brand Operating System v2.0 · 2025</div>
+</div>
+
+</div><!-- /conteudo-principal -->
+
+</body>
+</html>
